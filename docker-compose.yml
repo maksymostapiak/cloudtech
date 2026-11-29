@@ -10,9 +10,12 @@ services:
       - PERSISTENCE=1
       - LOCALSTACK_API_KEY=""
       - LOCALSTACK_AUTH_TOKEN=""
+      - LAMBDA_DOCKER_NETWORK=lab_net
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
       - "./volume:/var/lib/localstack"
+    networks:
+      - lab_net
 
   postgres:
     container_name: "postgres-db"
@@ -26,3 +29,9 @@ services:
     volumes:
       - "./pg_data:/var/lib/postgresql/data"
       - "./init.sql:/docker-entrypoint-initdb.d/init.sql"
+    networks:
+      - lab_net
+
+networks:
+  lab_net:
+    name: lab_net
