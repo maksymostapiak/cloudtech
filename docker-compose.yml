@@ -1,14 +1,28 @@
-version: "3.8"
-
 services:
   localstack:
+    container_name: "localstack-main"
     image: localstack/localstack:3.8.0
     ports:
-
       - "4566:4566"
       - "4510-4515:4510-4515"
-      
     environment:
       - DOCKER_HOST=unix:///var/run/docker.sock
+      - PERSISTENCE=1
+      - LOCALSTACK_API_KEY=""
+      - LOCALSTACK_AUTH_TOKEN=""
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./volume:/var/lib/localstack"
+
+  postgres:
+    container_name: "postgres-db"
+    image: postgres:16
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=adminpassword
+      - POSTGRES_DB=lab_db
+    volumes:
+      - "./pg_data:/var/lib/postgresql/data"
+      - "./init.sql:/docker-entrypoint-initdb.d/init.sql"
